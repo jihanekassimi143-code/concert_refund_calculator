@@ -25,22 +25,18 @@
             return 1;
         }
 
+
+
         double refund_ammount = 0.0;
 
-        if (days > 30){
-            refund_ammount = price * 0.8; // 80% refund 
-        }
-
-        else if(days < 30 && days > 15){
-            refund_ammount = price * 0.5; // 50% refund
-        }
-
-        else if(days < 15 && days > 8){
-            refund_ammount = price * 0.2; // 20% refund
-        }
-
-        else if(days < 8 && days >=0){
-            refund_ammount = 0; // no refund
+        if (days > 30) {
+        refund_ammount = price * 0.8; // 80% refund
+        } else if (days >= 15) {
+    refund_ammount = price * 0.5; // 50% refund
+        } else if (days >= 8) {
+        refund_ammount = price * 0.2; // 20% refund
+        } else {
+        refund_ammount = 0.0; // 0% refund
         }
 
         printf("Refund amount: %.2f\n", refund_ammount);
