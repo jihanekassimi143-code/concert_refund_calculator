@@ -28,4 +28,3 @@ run_test "8 days -> 20% of 100 = 20.00" "100" "8" "20.00"
 run_test "5 days -> 0% of 100 = 0.00" "100" "5" "0.00"
 run_test "0 days -> 0% of 100 = 0.00" "100" "0" "0.00"
 
-echo "All tests passed!"
