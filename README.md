@@ -12,19 +12,22 @@ Why it matters for DevOps: Prevents machine-specific build outputs from pollutin
 *test.sh explanation:*
 Instead of typing inputs by hand and checking the terminal output yourself every time you change your C code, this file automates compiling and testing the program in one go. 
 
-        1. Builds a fresh copy of the program: It runs `gcc` on `concert_refund.c` so it's always testing the 
-           latest saved code, not an old compiled version.
+        1. Builds a fresh copy of the program: It runs `gcc` on `concert_refund.c` so it's always testing the latest saved code, not an old compiled version.
         2. Feeds fake user answers into `scanf`.
         3. Reads what your program printed back: 
         4. Reports pass or fail:
             * If the number matches what's expected, it prints `[PASS]` and moves to the next test case.
-            * If a number is wrong, it prints `[FAIL]`, shows what it expected vs. what the code actually       
-            printed, and stops right away so you know what to fix.
-        5. Finishes with a green light: If every single `run_test` line makes it through without failing,      
-            it prints `All C tests passed!`.
+            * If a number is wrong, it prints `[FAIL]`, shows what it expected vs. what the code actually printed, and stops right away so you know what to fix.
+        5. Finishes with a green light: If every single `run_test` line makes it through without failing, it prints `All C tests passed!`.
 
 
 
-*           
+### Docker
+* **Containerized Environment:** Uses a Linux `gcc` base image so compilation and testing run consistently across Windows, WSL, Linux, and CI pipelines.
+* **Automated Setup:** Copies `concert_refund.c` and `test.sh` into `/app`, removes Windows `\r` line endings from `test.sh`, and sets execute permissions during `docker build`.
+* **Build & Test Execution:** Building with `docker build -t concert-refund .` and running with `docker run --rm concert-refund` compiles the program, runs `./test.sh`, and cleans up the container automatically afterward.
+
+
+
 
 
