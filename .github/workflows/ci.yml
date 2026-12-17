@@ -1,0 +1,22 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Compile C program
+        run: gcc -Wall -Wextra -Werror concert_refund.c -lm -o concert_refund
+
+      - name: Run C test suite
+        run: |
+          chmod +x test.sh
+          ./test.sh

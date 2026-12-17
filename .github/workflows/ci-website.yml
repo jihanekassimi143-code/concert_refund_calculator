@@ -1,0 +1,25 @@
+name: CI Website
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  web-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Compile C program and run web tests
+        run: |
+          gcc -Wall -Wextra -Werror concert_refund.c -lm -o concert_refund
+          chmod +x test-web.sh
+          ./test-web.sh
