@@ -78,4 +78,5 @@ Open `http://localhost:8080` to use the UI.
 
 ## AI Usage and Acknowledgements
 
-Course concepts and project structure follow the Software Development and Operations guidelines and template repository. For parts outside what we were explicitly taught in class - specifically the concert-themed HTML/CSS styling, the Python HTTP server (`server.py`), and debugging shell/heredoc quoting in `test-web.sh` - AI assistance was used for drafting and debugging, and all changes were reviewed and verified locally and in GitHub Actions.
+Course concepts and project structure follow the Software Development and Operations guidelines and template repository. For parts outside what we were explicitly taught in class, AI assistance was used for drafting and debugging, and all changes were reviewed and verified locally and in GitHub Actions.
+Course concepts and project structure follow the Software Development and Operations guidelines and template repository. For parts outside what we were explicitly taught in class, AI assistance was used for drafting and debugging, and all changes were reviewed and verified locally and in GitHub Actions.
