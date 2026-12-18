@@ -22,4 +22,4 @@ jobs:
         run: |
           gcc -Wall -Wextra -Werror concert_refund.c -lm -o concert_refund
           chmod +x test-web.sh
-          ./test-web.sh
+          sh -x ./test-web.sh || { echo "--- server.log ---"; cat /tmp/server.log || true; exit 1; }
