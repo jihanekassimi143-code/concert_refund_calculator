@@ -17,7 +17,7 @@ cleanup() {
 }
 trap cleanup EXIT
 
-python3 - <<PY
+python3 - <<'PY'
 import json
 import time
 import urllib.error

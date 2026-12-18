@@ -5,68 +5,460 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Concert Refund Calculator</title>
   <style>
+    :root {
+      --bg: #0c0a12;
+      --surface: #15121f;
+      --surface-2: #1e192b;
+      --ink: #f7f4fb;
+      --muted: #a69fb5;
+      --line: rgba(255, 255, 255, 0.11);
+      --magenta: #ff2e88;
+      --violet: #8b5cf6;
+      --gold: #f5c451;
+      --ok: #5cd69a;
+      --err: #ff6b6b;
+    }
+
+    * { box-sizing: border-box; }
+
     body {
-      font-family: Arial, sans-serif;
-      max-width: 520px;
-      margin: 40px auto;
-      padding: 0 16px;
-      line-height: 1.5;
+      margin: 0;
+      min-height: 100vh;
+      padding: 32px 20px;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 15% 10%, rgba(255, 46, 136, 0.22), transparent 40%),
+        radial-gradient(circle at 88% 15%, rgba(139, 92, 246, 0.24), transparent 42%),
+        radial-gradient(circle at 50% 95%, rgba(245, 196, 81, 0.12), transparent 45%),
+        var(--bg);
+      display: grid;
+      place-items: center;
     }
-    label {
-      display: block;
-      margin-top: 12px;
-      font-weight: bold;
-    }
-    input, select, button {
+
+    .ticket {
       width: 100%;
-      padding: 8px;
-      margin-top: 4px;
-      box-sizing: border-box;
+      max-width: 960px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 28px 75px rgba(0, 0, 0, 0.55);
     }
-    button {
-      margin-top: 18px;
+
+    .header {
+      padding: 24px 30px;
+      background: linear-gradient(135deg, rgba(255, 46, 136, 0.14), rgba(139, 92, 246, 0.14));
+      border-bottom: 2px dashed rgba(255, 255, 255, 0.16);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .kicker {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 30px;
+      font-weight: 750;
+      letter-spacing: -0.025em;
+    }
+
+    .subtitle {
+      margin: 5px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* Animated concert equalizer */
+    .eq {
+      display: flex;
+      align-items: flex-end;
+      gap: 5px;
+      height: 34px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid var(--line);
+    }
+
+    .eq span {
+      width: 4px;
+      border-radius: 99px;
+      background: linear-gradient(180deg, var(--gold), var(--magenta));
+      animation: bounce 1.1s ease-in-out infinite;
+    }
+    .eq span:nth-child(1) { height: 10px; animation-delay: 0.0s; }
+    .eq span:nth-child(2) { height: 22px; animation-delay: 0.18s; }
+    .eq span:nth-child(3) { height: 14px; animation-delay: 0.36s; }
+    .eq span:nth-child(4) { height: 26px; animation-delay: 0.12s; }
+    .eq span:nth-child(5) { height: 12px; animation-delay: 0.28s; }
+
+    @keyframes bounce {
+      0%, 100% { transform: scaleY(0.45); opacity: 0.7; }
+      50% { transform: scaleY(1); opacity: 1; }
+    }
+
+    .body {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+    }
+
+    @media (max-width: 780px) {
+      .body { grid-template-columns: 1fr; }
+    }
+
+    .form-pane {
+      padding: 28px 30px;
+      border-right: 1px solid var(--line);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    @media (max-width: 520px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .field label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    input, select {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--ink);
+      font-size: 15px;
+      outline: none;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--magenta);
+      box-shadow: 0 0 0 3px rgba(255, 46, 136, 0.22);
+    }
+
+    .actions {
+      margin-top: 20px;
+    }
+
+    button[type="submit"] {
+      width: 100%;
+      padding: 13px 18px;
+      border: 0;
+      border-radius: 12px;
+      background: linear-gradient(90deg, var(--magenta), var(--violet));
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
       cursor: pointer;
     }
+
+    button[type="submit"]:hover { filter: brightness(1.08); }
+
+    .chip-row {
+      margin-top: 14px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--muted);
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .chip:hover {
+      color: var(--ink);
+      border-color: var(--magenta);
+    }
+
+    .result-pane {
+      padding: 28px 30px;
+      background: rgba(0, 0, 0, 0.2);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .payout-hero {
+      padding: 18px 20px;
+      border-radius: 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+    }
+
+    .payout-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--gold);
+    }
+
+    .payout-value {
+      margin-top: 6px;
+      font-size: 38px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--ok);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .metric {
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+    }
+
+    .metric span {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .metric strong {
+      display: block;
+      margin-top: 5px;
+      font-size: 20px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    details {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--bg);
+      padding: 10px 12px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    summary { cursor: pointer; user-select: none; }
+
     pre {
-      background: #f4f4f4;
-      padding: 12px;
+      margin: 10px 0 0;
       white-space: pre-wrap;
-      border-radius: 4px;
-      margin-top: 16px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+
+    .err-text { color: var(--err); }
+
+    /* About / rules section */
+    .about {
+      padding: 22px 30px 26px;
+      border-top: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .about h2 {
+      margin: 0 0 8px;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--gold);
+    }
+
+    .about p {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 13.5px;
+      line-height: 1.55;
+    }
+
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 720px) {
+      .rules-grid { grid-template-columns: 1fr; }
+    }
+
+    .rule-card {
+      padding: 13px 15px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    .rule-card strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--ink);
+      font-size: 13px;
     }
   </style>
 </head>
 <body>
-  <h1>Concert Refund Calculator</h1>
-  <p>Enter your ticket details to estimate your refund.</p>
+  <div class="ticket">
+    <div class="header">
+      <div>
+        <div class="kicker">🎵 Live Show Box Office · Admit One</div>
+        <h1>Concert Refund Calculator</h1>
+        <p class="subtitle">Estimate your ticket payout before the lights go down.</p>
+      </div>
+      <div class="eq" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+    </div>
 
-  <form id="refund-form">
-    <label for="price">Ticket Price ($)</label>
-    <input id="price" name="price" type="number" step="any" value="100" required />
+    <div class="body">
+      <section class="form-pane">
+        <form id="refund-form">
+          <div class="grid-2">
+            <div class="field">
+              <label for="price">Ticket Price ($)</label>
+              <input id="price" type="number" step="0.01" value="100" required />
+            </div>
+            <div class="field">
+              <label for="days">Days Remaining Before Event</label>
+              <input id="days" type="number" value="31" required />
+            </div>
+            <div class="field">
+              <label for="age">Attendee Age</label>
+              <input id="age" type="number" value="25" required />
+            </div>
+            <div class="field">
+              <label for="method">Refund Method</label>
+              <select id="method">
+                <option value="card" selected>card</option>
+                <option value="cash">cash</option>
+              </select>
+            </div>
+          </div>
 
-    <label for="days">Days Remaining Before Event</label>
-    <input id="days" name="days" type="number" value="31" required />
+          <div class="actions">
+            <button type="submit">Calculate Refund</button>
+          </div>
 
-    <label for="age">Attendee Age</label>
-    <input id="age" name="age" type="number" value="25" required />
+          <div class="chip-row">
+            <button type="button" class="chip" data-preset="youth">🎧 Youth · Cash</button>
+            <button type="button" class="chip" data-preset="senior">🎷 Senior · Card</button>
+            <button type="button" class="chip" data-preset="late">🎸 Late · No Refund</button>
+          </div>
+        </form>
+      </section>
 
-    <label for="method">Refund Method</label>
-    <select id="method" name="method">
-      <option value="card">card</option>
-      <option value="cash">cash</option>
-    </select>
+      <aside class="result-pane">
+        <div class="payout-hero">
+          <div class="payout-label">Final Refund Payout</div>
+          <div class="payout-value" id="final-refund">—</div>
+        </div>
 
-    <button type="submit">Calculate Refund</button>
-  </form>
+        <div class="metrics">
+          <div class="metric">
+            <span>Refund Rate</span>
+            <strong id="refund-rate">—</strong>
+          </div>
+          <div class="metric">
+            <span>Processing Fee</span>
+            <strong id="processing-fee">—</strong>
+          </div>
+        </div>
 
-  <pre id="result">Waiting for calculation...</pre>
+        <details>
+          <summary>Raw engine output</summary>
+          <pre id="output">Waiting for calculation.</pre>
+        </details>
+      </aside>
+    </div>
+
+    <section class="about">
+      <h2>What This Calculator Calculates</h2>
+      <p>
+        This tool estimates how much money you get back if you cancel a concert ticket, using the ticket price,
+        how many days are left before the show, the attendee's age, and whether you choose a card or cash refund.
+      </p>
+      <div class="rules-grid">
+        <div class="rule-card">
+          <strong>1. Timing Tiers</strong>
+          More than 30 days: 80% · 15–30 days: 50% · 8–14 days: 20% · 7 days or fewer: 0% (no refund).
+        </div>
+        <div class="rule-card">
+          <strong>2. Age Bonuses</strong>
+          When a refund is eligible, attendees under 18 get +5% and seniors (60+) get +10% (capped at 100%).
+        </div>
+        <div class="rule-card">
+          <strong>3. Fees &amp; Rounding</strong>
+          Card fee is $2.50, cash fee is $4.00 (waived for under 18). Cash payouts round down to whole dollars.
+        </div>
+      </div>
+    </section>
+  </div>
 
   <script>
     const form = document.getElementById("refund-form");
-    const resultEl = document.getElementById("result");
+    const finalEl = document.getElementById("final-refund");
+    const rateEl = document.getElementById("refund-rate");
+    const feeEl = document.getElementById("processing-fee");
+    const rawEl = document.getElementById("output");
+
+    const presets = {
+      youth:  { price: "120", days: "40", age: "16", method: "cash" },
+      senior: { price: "150", days: "20", age: "65", method: "card" },
+      late:   { price: "100", days: "3",  age: "25", method: "card" },
+    };
+
+    document.querySelectorAll(".chip").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const p = presets[btn.dataset.preset];
+        if (!p) return;
+        document.getElementById("price").value = p.price;
+        document.getElementById("days").value = p.days;
+        document.getElementById("age").value = p.age;
+        document.getElementById("method").value = p.method;
+        form.requestSubmit();
+      });
+    });
 
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
+      finalEl.className = "payout-value";
+      finalEl.textContent = "...";
+
       const payload = {
         price: document.getElementById("price").value,
         days: document.getElementById("days").value,
@@ -74,13 +466,35 @@
         method: document.getElementById("method").value,
       };
 
-      const res = await fetch("/calculate", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-      const data = await res.json();
-      resultEl.textContent = data.output || data.error || JSON.stringify(data, null, 2);
+      try {
+        const res = await fetch("/calculate", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+        const text = data.output || data.error || JSON.stringify(data);
+        rawEl.textContent = text;
+
+        const rateMatch = text.match(/Refund Rate:\s*([^\r\n]+)/i);
+        const feeMatch  = text.match(/Processing Fee:\s*([^\r\n]+)/i);
+        const finalMatch = text.match(/Final Refund:\s*([^\r\n]+)/i);
+
+        if (res.ok && data.ok !== false && finalMatch) {
+          rateEl.textContent = rateMatch ? rateMatch[1].trim() : "—";
+          feeEl.textContent  = feeMatch  ? feeMatch[1].trim()  : "—";
+          finalEl.textContent = finalMatch[1].trim();
+        } else {
+          finalEl.className = "payout-value err-text";
+          finalEl.textContent = "Error";
+          rateEl.textContent = "—";
+          feeEl.textContent = "—";
+        }
+      } catch (err) {
+        finalEl.className = "payout-value err-text";
+        finalEl.textContent = "Error";
+        rawEl.textContent = `Request failed: ${err.message}`;
+      }
     });
   </script>
 </body>
