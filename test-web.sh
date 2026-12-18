@@ -23,7 +23,7 @@ import time
 import urllib.error
 import urllib.request
 
-base_url = "${BASE_URL}"
+base_url = os.environ.get("BASE_URL", "http://127.0.0.1:18080")
 
 for _ in range(30):
     try:
