@@ -36,3 +36,46 @@ Instead of typing inputs by hand and checking the terminal output yourself every
   ```cmd
   docker build -t concert-refund .
   docker run --rm concert-refund
+### Run the web server and web tests
+
+```sh
+PORT=8080 REFUND_BIN=./concert_refund python3 server.py
+```
+
+In a second terminal:
+
+```sh
+./test-web.sh
+```
+
+Open `http://localhost:8080` to use the UI.
+
+## Repository Layout
+
+- `concert_refund.c`: C implementation of refund tiers, age bonuses, fees, rounding, and validation.
+- `server.py`: Python HTTP server exposing `/health`, `/`, and `/calculate`.
+- `index.html`: Concert-themed web UI with presets, parsed KPI output, and refund rules.
+- `test.sh` and `test-web.sh`: Automated CLI and web integration test suites.
+- `Dockerfile`, `Job.yaml`, and `CronJob.yaml`: Container build and Kubernetes batch/scheduled manifests.
+- `.github/workflows/ci.yml` and `ci-website.yml`: GitHub Actions CI workflows.
+- `.gitignore`: Excludes compiled binaries, object files, and local editor/OS artifacts.
+
+## `.gitignore` Explanation
+
+- What it does: Tells Git which generated files and OS/editor clutter to leave out of commits.
+- What it ignores here: Compiled binaries (`concert_refund`, `concert_refund.exe`), object files (`*.o`), and local editor/OS files.
+- Why it matters for DevOps: Keeps source files tracked while build outputs are generated cleanly in containers and CI.
+
+## `test.sh` and `test-web.sh`
+
+- `test.sh` runs `run_pass`, `run_fail`, and `assert_contains` against `./concert_refund`, stopping on the first failure and printing `All tests passed!` when green.
+- `test-web.sh` builds the binary if needed, starts `server.py`, checks `/health`, `/`, and `POST /calculate`, and cleans up on exit.
+
+## Docker and Kubernetes
+
+- Docker compiles `concert_refund.c` with `-lm` and prepares `test.sh` inside a Linux container (`docker build -t concert-refund .` and `docker run --rm concert-refund`).
+- Kubernetes uses `Job.yaml` for one-off runs and `CronJob.yaml` for scheduled runs (`kubectl apply -f Job.yaml` and `kubectl apply -f CronJob.yaml`).
+
+## AI Usage and Acknowledgements
+
+Course concepts and project structure follow the Software Development and Operations guidelines and template repository. For parts outside what we were explicitly taught in class - specifically the concert-themed HTML/CSS styling, the Python HTTP server (`server.py`), and debugging shell/heredoc quoting in `test-web.sh` - AI assistance was used for drafting and debugging, and all changes were reviewed and verified locally and in GitHub Actions.
