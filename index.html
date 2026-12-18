@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Concert Refund Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 520px;
+      margin: 40px auto;
+      padding: 0 16px;
+      line-height: 1.5;
+    }
+    label {
+      display: block;
+      margin-top: 12px;
+      font-weight: bold;
+    }
+    input, select, button {
+      width: 100%;
+      padding: 8px;
+      margin-top: 4px;
+      box-sizing: border-box;
+    }
+    button {
+      margin-top: 18px;
+      cursor: pointer;
+    }
+    pre {
+      background: #f4f4f4;
+      padding: 12px;
+      white-space: pre-wrap;
+      border-radius: 4px;
+      margin-top: 16px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Concert Refund Calculator</h1>
+  <p>Enter your ticket details to estimate your refund.</p>
+
+  <form id="refund-form">
+    <label for="price">Ticket Price ($)</label>
+    <input id="price" name="price" type="number" step="any" value="100" required />
+
+    <label for="days">Days Remaining Before Event</label>
+    <input id="days" name="days" type="number" value="31" required />
+
+    <label for="age">Attendee Age</label>
+    <input id="age" name="age" type="number" value="25" required />
+
+    <label for="method">Refund Method</label>
+    <select id="method" name="method">
+      <option value="card">card</option>
+      <option value="cash">cash</option>
+    </select>
+
+    <button type="submit">Calculate Refund</button>
+  </form>
+
+  <pre id="result">Waiting for calculation...</pre>
+
+  <script>
+    const form = document.getElementById("refund-form");
+    const resultEl = document.getElementById("result");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const payload = {
+        price: document.getElementById("price").value,
+        days: document.getElementById("days").value,
+        age: document.getElementById("age").value,
+        method: document.getElementById("method").value,
+      };
+
+      const res = await fetch("/calculate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json();
+      resultEl.textContent = data.output || data.error || JSON.stringify(data, null, 2);
+    });
+  </script>
+</body>
+</html>

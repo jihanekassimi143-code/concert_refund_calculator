@@ -1,0 +1,14 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: concert-refund-test-job
+spec:
+  backoffLimit: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: concert-refund-tester
+          image: concert-refund:latest
+          imagePullPolicy: IfNotPresent
+          command: ["./test.sh"]

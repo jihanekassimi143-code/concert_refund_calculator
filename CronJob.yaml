@@ -1,0 +1,16 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: concert-refund-test-cronjob
+spec:
+  schedule: "0 * * * *"
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          restartPolicy: Never
+          containers:
+            - name: concert-refund-tester
+              image: concert-refund:latest
+              imagePullPolicy: IfNotPresent
+              command: ["./test.sh"]
